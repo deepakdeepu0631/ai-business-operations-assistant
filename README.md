@@ -55,9 +55,20 @@ ai-business-platform/
 
 ## Installation
 
-## Dashboard Preview
 
-![BizAI Dashboard](dashboard.png)### 1. Clone the repository
+## Application Screenshots
+
+### Business Dashboard
+![BizAI Dashboard](screenshots/dashboard.png)
+
+### Detailed Analytics
+![BizAI Analytics](screenshots/analytics.png)
+
+### AI Business Assistant
+![BizAI Assistant](screenshots/assistant.png)
+
+### Business Reports
+![BizAI Reports](screenshots/reports.png)### 1. Clone the repository
 
 ```bash
 git clone https://github.com/deepakdeepu0631/ai-business-operations-assistant.git
