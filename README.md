@@ -1,4 +1,6 @@
+## 🌐 Live Demo
 
+**Try BizAI here:** https://bizai-business-assistant.onrender.com
 # AI Business Operations Assistant
 
 An AI-powered business analytics platform built with Python, FastAPI, Pandas, and Google Gemini.
