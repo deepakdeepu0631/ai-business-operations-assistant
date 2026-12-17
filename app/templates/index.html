@@ -1,0 +1,393 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BizAI | Business Intelligence</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">B</div>
+            <span>Biz<span class="brand-highlight">AI</span></span>
+        </div>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="navigation">
+            <button class="nav-item active" data-page="dashboard">
+                <span>◫</span> Overview
+            </button>
+            <button class="nav-item" data-page="analytics">
+                <span>▥</span> Analytics
+            </button>
+            <button class="nav-item" data-page="assistant">
+                <span>✧</span> AI Assistant
+            </button>
+            <button class="nav-item" data-page="reports">
+                <span>▤</span> Reports
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-label">SYSTEM</div>
+            <button class="nav-item" data-page="settings">
+                <span>⚙</span> Settings
+            </button>
+
+            <div class="profile">
+                <div class="profile-avatar">B</div>
+                <div>
+                    <strong>Business Owner</strong>
+                    <small>Workspace Admin</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP HEADER -->
+        <header class="topbar">
+            <div>
+                <div class="breadcrumb">Workspace / <span id="pageBreadcrumb">Overview</span></div>
+                <h1 id="pageTitle">Business Overview</h1>
+            </div>
+
+            <div class="topbar-actions">
+                <div class="connection-status">
+                    <span class="status-dot"></span>
+                    AI Assistant
+                </div>
+                <div class="top-avatar">B</div>
+            </div>
+        </header>
+
+
+        <!-- DASHBOARD PAGE -->
+        <section class="page active" id="dashboard">
+
+            <div class="welcome-row">
+                <div>
+                    <h2>Welcome back 👋</h2>
+                    <p>Here's what's happening with your business today.</p>
+                </div>
+
+                <label class="upload-button" for="fileInput">
+                    + Upload CSV / Excel
+                </label>
+                <input type="file" id="fileInput" accept=".csv,.xlsx">
+            </div>
+
+            <div id="uploadStatus" class="upload-status">
+                Upload your business CSV or Excel file to get started.
+            </div>
+
+            <!-- KPI CARDS -->
+            <div class="section-heading">
+                <h3>Business Performance</h3>
+                <span class="muted-text">Based on uploaded data</span>
+            </div>
+
+            <div class="kpi-grid">
+
+                <article class="kpi-card">
+                    <div class="kpi-top">
+                        <span>Total Sales</span>
+                        <span class="kpi-icon blue">↗</span>
+                    </div>
+                    <h2 id="totalSales">—</h2>
+                    <small>Revenue generated</small>
+                </article>
+
+                <article class="kpi-card">
+                    <div class="kpi-top">
+                        <span>Total Expenses</span>
+                        <span class="kpi-icon orange">↘</span>
+                    </div>
+                    <h2 id="totalExpenses">—</h2>
+                    <small>Business expenses</small>
+                </article>
+
+                <article class="kpi-card">
+                    <div class="kpi-top">
+                        <span>Net Profit</span>
+                        <span class="kpi-icon green">◆</span>
+                    </div>
+                    <h2 id="totalProfit">—</h2>
+                    <small>Sales minus expenses</small>
+                </article>
+
+                <article class="kpi-card">
+                    <div class="kpi-top">
+                        <span>Profit Margin</span>
+                        <span class="kpi-icon purple">%</span>
+                    </div>
+                    <h2 id="profitMargin">—</h2>
+                    <small>Overall profitability</small>
+                </article>
+
+            </div>
+
+
+            <!-- CHARTS -->
+            <div class="section-heading">
+                <h3>Analytics Overview</h3>
+            </div>
+
+            <div class="chart-grid">
+                <article class="panel chart-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Sales & Expenses</h3>
+                            <p>Business financial overview</p>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="salesChart"></canvas>
+                    </div>
+                </article>
+
+                <article class="panel chart-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Product Performance</h3>
+                            <p>Profit generated by each product</p>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="productChart"></canvas>
+                    </div>
+                </article>
+            </div>
+
+
+            <!-- INSIGHTS -->
+            <div class="section-heading">
+                <h3>Business Insights</h3>
+            </div>
+
+            <article class="panel insights-panel">
+                <div class="insight-icon">✧</div>
+                <div>
+                    <h3>AI-powered insights</h3>
+                    <div id="businessInsights">
+                        Upload a CSV file to discover business insights and recommendations.
+                    </div>
+                </div>
+            </article>
+
+        </section>
+
+
+        <!-- ANALYTICS PAGE -->
+        <section class="page" id="analytics">
+            <div class="page-intro">
+                <h2>Detailed Analytics</h2>
+                <p>Understand your product-level business performance.</p>
+            </div>
+
+            <div class="kpi-grid">
+                <article class="kpi-card">
+                    <span>Total Products</span>
+                    <h2 id="totalProducts">—</h2>
+                </article>
+                <article class="kpi-card">
+                    <span>Best Performing Product</span>
+                    <h2 class="smaller-kpi" id="bestProduct">—</h2>
+                </article>
+                <article class="kpi-card">
+                    <span>Lowest Performing Product</span>
+                    <h2 class="smaller-kpi" id="worstProduct">—</h2>
+                </article>
+            </div>
+
+            <article class="panel table-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Product Breakdown</h3>
+                        <p>Detailed performance by product</p>
+                    </div>
+                </div>
+
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Sales</th>
+                                <th>Expenses</th>
+                                <th>Profit</th>
+                                <th>Profit Margin</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productTableBody">
+                            <tr>
+                                <td colspan="5" class="empty-state">
+                                    Upload a CSV file to view analytics.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+        </section>
+
+
+        <!-- AI ASSISTANT PAGE -->
+        <section class="page" id="assistant">
+            <div class="page-intro">
+                <h2>AI Business Assistant</h2>
+                <p>Ask questions about your business data.</p>
+            </div>
+
+            <div class="panel chat-panel">
+                <div class="chat-header">
+                    <div class="ai-avatar">✧</div>
+                    <div>
+                        <strong>BizAI Assistant</strong>
+                        <small><span class="status-dot"></span> Ready to help</small>
+                    </div>
+                </div>
+
+                <div class="chat-messages" id="chatBox">
+                    <div class="message assistant-message">
+                        Hello! I'm your AI Business Assistant. Upload your business data and ask me anything about sales, expenses or profits.
+                    </div>
+                </div>
+
+                <div class="suggestion-list">
+                    <button class="suggestion" data-question="Which product generates the highest profit?">
+                        Highest profit product?
+                    </button>
+                    <button class="suggestion" data-question="How can I improve my business profit?">
+                        How can I improve profits?
+                    </button>
+                    <button class="suggestion" data-question="Analyse my overall business performance.">
+                        Analyse my business
+                    </button>
+                </div>
+
+                <form id="questionForm" class="chat-input-area">
+                    <input
+                        type="text"
+                        id="questionInput"
+                        placeholder="Ask something about your business..."
+                        autocomplete="off"
+                    >
+                    <button type="submit" id="askButton">Send ↑</button>
+                </form>
+            </div>
+        </section>
+
+
+        <!-- REPORTS PAGE -->
+        <section class="page" id="reports">
+
+            <div class="page-intro">
+                <h2>Business Reports</h2>
+                <p>Generate an AI-powered analysis of your business.</p>
+            </div>
+
+            <article class="panel report-panel">
+
+                <div class="report-icon">▤</div>
+
+                <h3>AI Business Report</h3>
+
+                <p>
+                    Generate a report with performance analysis and practical recommendations.
+                </p>
+
+                <!-- REPORT BUTTONS -->
+                <div style="
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    gap: 25px;
+                    margin-top: 20px;
+                ">
+
+                    <button id="generateReportButton" class="primary-button">
+                        ✧ Generate Report
+                    </button>
+
+                    <a href="/download-report"
+                       class="secondary-button"
+                       target="_blank"
+                       style="
+                           display: inline-block;
+                           position: static;
+                           margin: 0;
+                           text-decoration: none;
+                       ">
+                        ↓ Download PDF
+                    </a>
+
+                </div>
+
+                <div id="reportStatus" class="muted-text"></div>
+
+            </article>
+
+            <article class="panel report-output-panel">
+                <div class="panel-heading">
+                    <h3>Generated Report</h3>
+                    <button id="copyReportButton" class="secondary-button">
+                        Copy Report
+                    </button>
+                </div>
+
+                <div id="reportOutput" class="report-output">
+                    Your generated business report will appear here.
+                </div>
+            </article>
+
+        </section>
+
+
+        <!-- SETTINGS PAGE -->
+        <section class="page" id="settings">
+            <div class="page-intro">
+                <h2>Settings</h2>
+                <p>Application information and workspace settings.</p>
+            </div>
+
+            <article class="panel settings-panel">
+                <h3>About BizAI</h3>
+                <p>AI-powered Business Operations Assistant.</p>
+                <p>Backend: Python + FastAPI</p>
+                <p>Analytics: Pandas</p>
+                <p>AI Engine: Google Gemini</p>
+                <p>Version: 1.0.0</p>
+            </article>
+        </section>
+
+        <footer class="footer">
+            BizAI © 2026 · AI-powered Business Intelligence
+        </footer>
+
+    </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+<script src="/static/script.js"></script>
+
+</body>
+</html>
